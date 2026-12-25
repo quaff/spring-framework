@@ -224,7 +224,7 @@ public class ConcurrentTaskExecutor implements AsyncTaskExecutor, SchedulingTask
 			return ManagedExecutors.managedTask(task, properties, null);
 		}
 
-		public static <T> Callable<T> buildManagedTask(Callable<T> task, String identityName) {
+		public static <T extends @Nullable Object> Callable<T> buildManagedTask(Callable<T> task, String identityName) {
 			Map<String, String> properties = new HashMap<>(2);
 			properties.put(ManagedTask.IDENTITY_NAME, identityName);
 			return ManagedExecutors.managedTask(task, properties, null);

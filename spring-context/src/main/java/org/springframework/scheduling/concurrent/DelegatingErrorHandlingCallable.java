@@ -21,7 +21,7 @@ import org.springframework.util.ReflectionUtils;
  * @since 6.2
  * @param <V> the value type
  */
-class DelegatingErrorHandlingCallable<V> implements Callable<V> {
+class DelegatingErrorHandlingCallable<V extends @Nullable Object> implements Callable<V> {
 
 	private final Callable<V> delegate;
 

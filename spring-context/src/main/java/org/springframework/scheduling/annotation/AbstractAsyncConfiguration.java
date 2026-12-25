@@ -58,7 +58,7 @@ public abstract class AbstractAsyncConfiguration implements ImportAware {
 	@Autowired
 	@SuppressWarnings("NullAway") // https://github.com/uber/NullAway/issues/1290
 	void setConfigurers(ObjectProvider<AsyncConfigurer> configurers) {
-		SingletonSupplier<AsyncConfigurer> configurer = SingletonSupplier.ofNullable(() -> {
+		SingletonSupplier<@Nullable AsyncConfigurer> configurer = SingletonSupplier.ofNullable(() -> {
 			List<AsyncConfigurer> candidates = configurers.stream().toList();
 			if (CollectionUtils.isEmpty(candidates)) {
 				return null;
@@ -72,7 +72,7 @@ public abstract class AbstractAsyncConfiguration implements ImportAware {
 		this.exceptionHandler = adapt(configurer, AsyncConfigurer::getAsyncUncaughtExceptionHandler);
 	}
 
-	private <T> Supplier<@Nullable T> adapt(SingletonSupplier<AsyncConfigurer> supplier, Function<AsyncConfigurer, @Nullable T> provider) {
+	private <T> Supplier<@Nullable T> adapt(SingletonSupplier<@Nullable AsyncConfigurer> supplier, Function<AsyncConfigurer, @Nullable T> provider) {
 		return () -> {
 			AsyncConfigurer configurer = supplier.get();
 			return (configurer != null ? provider.apply(configurer) : null);
